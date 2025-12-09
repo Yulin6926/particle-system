@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Three.js 粒子手势交互系统</title>
+    <style>
+        body { 
+            margin: 0; 
+            overflow: hidden; 
+            background-color: #000; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        canvas { display: block; } 
+        
+        /* 隐藏摄像头 */
+        #webcam-video { 
+            position: fixed; top: -1000px; left: -1000px; 
+            width: 1px; height: 1px; opacity: 0; z-index: -9999; 
+            pointer-events: none;
+        }
+        
+        /* --- 💎 高级 UI 定制 (Glassmorphism) --- */
+        
+        /* 容器样式 */
+        .dg.ac {
+            z-index: 9999 !important;
+            top: 10px !important;
+            right: 10px !important;
+        }
+        
+        .dg.main {
+            border-radius: 12px !important;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            background-color: rgba(20, 20, 20, 0.6) !important;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+        
+        /* 文字样式 */
+        .dg li {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+        }
+        
+        .dg .title {
+            background-color: rgba(255, 255, 255, 0.05) !important;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+        }
+        
+        .dg .cr.function:hover, .dg .cr.boolean:hover {
+            background: rgba(255, 255, 255, 0.1) !important;
+        }
+        
+        /* 滑块样式 */
+        .dg .slider {
+            background: #333 !important;
+            border-radius: 4px;
+        }
+        .dg .slider-fg {
+            background: #00d2ff !important; /* 科技蓝 */
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <video id="webcam-video" playsinline></video>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dat.gui@0.7.9/build/dat.gui.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    
+    <script src="app.js"></script>
+</body>
+</html>
